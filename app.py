@@ -21,7 +21,7 @@ MAX_CONTENT_LENGTH = 16 * 1024
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = MAX_CONTENT_LENGTH
-CORS(app, resources={r"/jobs/*": {"origins": os.getenv("CORS_ORIGINS", "http://localhost:3000").split(",")}})
+CORS(app, resources={r"/*": {"origins": [origin.strip() for origin in os.getenv("CORS_ORIGINS", "http://localhost:3000").split(",") if origin.strip()]}})
 
 _jobs_lock = threading.Lock()
 

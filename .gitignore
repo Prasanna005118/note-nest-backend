@@ -1,2 +1,17 @@
-./music
-.pycache
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+music/
+.env
+.env.*
+!.env.example
+
+# Runtime data
+instance/
+output/
+jobs/
+*.sqlite3
+*.db
